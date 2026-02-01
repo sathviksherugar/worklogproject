@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WorkLog Dashboard</title>
+</head>
+<body>
+    <h1>My Work Logs</h1>
+
+    <a href="{% url 'add_log' %}">ADD NEW LOG ➕</a>
+    <hr>
+
+    {% for log in logs %}
+        <h3>{{ log.title }}</h3>
+        <p>{{ log.description }}</p>
+        <p>Hours: {{ log.hours_spent }}</p>
+        <p>Date: {{ log.work_date }}</p>
+        <hr>
+    {% empty %}
+        <p>No work logs yet.</p>
+    {% endfor %}
+</body>
+</html>
